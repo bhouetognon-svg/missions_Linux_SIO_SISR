@@ -2,115 +2,64 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Explorateur | ★ | 20 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Explorateur | ★ | 20 min | 20/12/2026 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Se repérer dans l'arborescence Linux et obtenir de l'aide sur une commande.
 
-## 📋 Consignes
-- [ ] Ouvrir un terminal et afficher le répertoire courant.
-- [ ] Lister le contenu du dossier personnel en format détaillé, fichiers cachés compris.
-- [ ] Aller dans `/etc`, puis `/var/log`, puis revenir au dossier personnel avec la commande la plus courte possible.
-- [ ] Ouvrir le manuel de `ls` et trouver l'option de tri par date de modification.
-- [ ] Afficher le nom d'utilisateur, le nom de la machine et la version exacte du système.
-
 ## 🛠️ Réalisation pas à pas
 
-### Étape 1
-> Ouvrir un terminal et afficher le répertoire courant.
-
-**Commande(s) utilisée(s) :**
+### Étape 1 – Afficher le répertoire courant
 ```bash
-# à compléter
+pwd
 ```
+Résultat : `/home/mj_etudiante`
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 1](../captures/m01-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Lister le contenu du dossier personnel en format détaillé, fichiers cachés compris.
-
-**Commande(s) utilisée(s) :**
+### Étape 2 – Lister le dossier personnel (format détaillé, fichiers cachés)
 ```bash
-# à compléter
+ls -alh
 ```
+`-a` affiche les fichiers cachés, `-l` le format détaillé, `-h` les tailles lisibles.
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m01-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Aller dans `/etc`, puis `/var/log`, puis revenir au dossier personnel avec la commande la plus courte possible.
-
-**Commande(s) utilisée(s) :**
+### Étape 3 – Se déplacer
 ```bash
-# à compléter
+cd /etc
+cd /var/log
+cd
 ```
+`cd` seul ramène directement au dossier personnel.
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m01-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Ouvrir le manuel de `ls` et trouver l'option de tri par date de modification.
-
-**Commande(s) utilisée(s) :**
+### Étape 4 – Aide sur `ls` et tri par date
 ```bash
-# à compléter
+man ls
+ls -lt /etc | head
 ```
+L'option qui trie par date de modification est **`-t`** (le plus récent en premier).
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m01-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Afficher le nom d'utilisateur, le nom de la machine et la version exacte du système.
-
-**Commande(s) utilisée(s) :**
+### Étape 5 – Informations système
 ```bash
-# à compléter
+whoami
+hostname
+grep PRETTY_NAME /etc/os-release
 ```
+- Utilisateur : `mj_etudiante`
+- Nom de la machine : `debian`
+- Distribution : `PRETTY_NAME="Debian GNU/Linux 13 (trixie)"`
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m01-e5.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuve
+![Mission 01](../captures/m01-preuve.png)
 
 ## ✅ Critère de réussite
-Noter : chemin absolu du home, option de tri par date, nom de la machine, ligne PRETTY_NAME.
+- Chemin absolu du dossier personnel : `/home/mj_etudiante`
+- Option de tri par date : `-t`
+- Nom de la machine : `debian`
+- Version de la distribution : `Debian GNU/Linux 13 (trixie)`
 
-**Preuve(s) :** capture(s) `captures/m01-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- J'ai d'abord tapé `cd /etc/var/log` alors que j'étais déjà dans `/etc` : erreur, car `/var/log` est sous la racine `/`, pas sous `/etc`. Il faut un chemin absolu commençant par `/`.
+- J'ai tapé `cd ls -lt /etc` : erreur `trop d'arguments`, car `cd` attend un seul dossier. La commande `ls` s'écrit seule.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- Un chemin absolu commence par `/`, un chemin relatif part du dossier courant.
+- `cd` seul ramène au dossier personnel.
+- `man commande` donne l'aide, `/mot` permet d'y chercher, `q` pour quitter.
