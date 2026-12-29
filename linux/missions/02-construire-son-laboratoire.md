@@ -2,115 +2,59 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Explorateur | ★ | 20 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Explorateur | ★ | 20 min | 29/12/2026 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Créer une arborescence de travail et comprendre chemins absolus et relatifs.
 
-## 📋 Consignes
-- [ ] Créer `labo` avec 4 sous-dossiers (`docs`, `scripts`, `sauvegardes`, `tmp`) en une seule commande si possible.
-- [ ] Créer 3 fichiers vides dans `labo/docs` : `rapport.txt`, `notes.txt`, `todo.txt`.
-- [ ] Se placer dans `labo/docs`, puis aller dans `labo/scripts` avec un chemin relatif.
-- [ ] Depuis n'importe où, retourner dans `labo/docs` avec un chemin absolu.
-- [ ] Afficher toute l'arborescence de `labo` de façon récursive.
-
 ## 🛠️ Réalisation pas à pas
 
-### Étape 1
-> Créer `labo` avec 4 sous-dossiers (`docs`, `scripts`, `sauvegardes`, `tmp`) en une seule commande si possible.
-
-**Commande(s) utilisée(s) :**
+### Étape 1 – Créer `labo` et ses 4 sous-dossiers en une commande
 ```bash
-# à compléter
+mkdir -p ~/labo/{docs,sauvegardes,scripts,tmp}
 ```
+`-p` crée les dossiers avec leurs parents, et les accolades `{a,b,c}` fabriquent plusieurs noms d'un coup.
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 1](../captures/m02-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Créer 3 fichiers vides dans `labo/docs` : `rapport.txt`, `notes.txt`, `todo.txt`.
-
-**Commande(s) utilisée(s) :**
+### Étape 2 – Créer les 3 fichiers vides
 ```bash
-# à compléter
+touch ~/labo/docs/{rapport.txt,notes.txt,todo.txt}
 ```
+(Voir « Difficultés » : j'avais d'abord écrit `note.txt`.)
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m02-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Se placer dans `labo/docs`, puis aller dans `labo/scripts` avec un chemin relatif.
-
-**Commande(s) utilisée(s) :**
+### Étape 3 – Chemin relatif
 ```bash
-# à compléter
+cd ~/labo/docs
+cd ../scripts/
 ```
+`..` remonte au dossier parent (`labo`), puis on descend dans `scripts`.
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m02-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Depuis n'importe où, retourner dans `labo/docs` avec un chemin absolu.
-
-**Commande(s) utilisée(s) :**
+### Étape 4 – Chemin absolu
 ```bash
-# à compléter
+cd /home/mj_etudiante/labo/docs/
 ```
+Un chemin absolu commence par `/` et fonctionne depuis n'importe où.
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m02-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Afficher toute l'arborescence de `labo` de façon récursive.
-
-**Commande(s) utilisée(s) :**
+### Étape 5 – Arborescence récursive
 ```bash
-# à compléter
+ls -R ~/labo/
 ```
+`tree` n'est pas installé (il le sera à la mission 11), j'ai donc utilisé `ls -R` (et `find`).
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m02-e5.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![Création de l'arborescence](../captures/m02-preuve1.png)
+![Correction de notes.txt et arborescence](../captures/m02-preuve2.png)
 
 ## ✅ Critère de réussite
-L'affichage récursif montre 4 sous-dossiers et 3 fichiers dans docs ; chemins relatif et absolu écrits.
+- L'affichage récursif montre 4 sous-dossiers (docs, sauvegardes, scripts, tmp) et 3 fichiers dans `docs` (notes.txt, rapport.txt, todo.txt).
+- Chemin relatif utilisé : `cd ../scripts/`
+- Chemin absolu utilisé : `cd /home/mj_etudiante/labo/docs/`
 
-**Preuve(s) :** capture(s) `captures/m02-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- J'ai créé `note.txt` au lieu de `notes.txt` : corrigé avec `mv note.txt notes.txt`.
+- `tree` : « commande introuvable », car le paquet n'est pas installé ; remplacé par `ls -R` et `find`.
+- Au début, j'avais créé `labo` avec quatre `mkdir` séparés ; refait en une seule commande comme demandé.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- `mkdir -p` et les accolades permettent de créer une arborescence en une commande.
+- `..` désigne le dossier parent ; un chemin relatif part du dossier courant, un chemin absolu part de `/`.
+- `mv` sert aussi à renommer un fichier.

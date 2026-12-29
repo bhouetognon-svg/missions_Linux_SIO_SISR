@@ -12,7 +12,7 @@ BTS SIO 1re année – option SISR · Debian 12 / Ubuntu
 | N° | Mission | Niveau | Fait | Validé |
 |---|---|---|---|---|
 | 01 | [Premiers pas dans le terminal](missions/01-premiers-pas-dans-le-terminal.md) | ★ | ✅ | ⬜ |
-| 02 | [Construire son laboratoire](missions/02-construire-son-laboratoire.md) | ★ | ⬜ | ⬜ |
+| 02 | [Construire son laboratoire](missions/02-construire-son-laboratoire.md) | ★ | ✅ | ⬜ |
 | 03 | [Copier, déplacer, supprimer](missions/03-copier-deplacer-supprimer.md) | ★ | ⬜ | ⬜ |
 | 04 | [Lire et écrire dans des fichiers](missions/04-lire-et-ecrire-dans-des-fichiers.md) | ★ | ⬜ | ⬜ |
 | 05 | [Chercher comme un pro](missions/05-chercher-comme-un-pro.md) | ★★ | ⬜ | ⬜ |
