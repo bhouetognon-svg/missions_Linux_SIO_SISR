@@ -2,133 +2,34 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Explorateur | ★ | 25 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Explorateur | ★ | 25 min | 30/12/2026 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Afficher, parcourir et modifier un fichier texte en ligne de commande.
 
-## 📋 Consignes
-- [ ] Écrire « Mon premier fichier sous Linux » dans `docs/rapport.txt` sans éditeur.
-- [ ] Ouvrir `rapport.txt` avec `nano`, ajouter deux lignes, enregistrer et quitter.
-- [ ] Afficher le fichier en entier, puis seulement sa première ligne.
-- [ ] Parcourir `/etc/services` page par page et rechercher `ssh` : quel port ?
-- [ ] Afficher les 5 premières et les 3 dernières lignes de `/etc/passwd`.
-- [ ] Compter le nombre de lignes de `/etc/passwd`.
-
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Écrire « Mon premier fichier sous Linux » dans `docs/rapport.txt` sans éditeur.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+echo "Mon premier fichier sous Linux" > ~/labo/docs/rapport.txt   # 1. écrire sans éditeur
+nano ~/labo/docs/rapport.txt                                      # 2. ajout de 2 lignes (Ctrl+O, Ctrl+X)
+cat ~/labo/docs/rapport.txt                                       # 3. afficher en entier
+head -n 1 ~/labo/docs/rapport.txt                                 #    première ligne
+less /etc/services                                                # 4. parcourir ; recherche avec /ssh
+grep -w ssh /etc/services                                         #    vérifier le port
+head -n 5 /etc/passwd                                             # 5. 5 premières lignes
+tail -n 3 /etc/passwd                                             #    3 dernières lignes
+wc -l /etc/passwd                                                 # 6. compter les lignes
 ```
+- SSH fonctionne sur le port **22/tcp**.
+- `/etc/passwd` contient **24 lignes** ; `rapport.txt` en contient **3**.
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 1](../captures/m04-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Ouvrir `rapport.txt` avec `nano`, ajouter deux lignes, enregistrer et quitter.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m04-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Afficher le fichier en entier, puis seulement sa première ligne.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m04-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Parcourir `/etc/services` page par page et rechercher `ssh` : quel port ?
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m04-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Afficher les 5 premières et les 3 dernières lignes de `/etc/passwd`.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m04-e5.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 6
-> Compter le nombre de lignes de `/etc/passwd`.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 6](../captures/m04-e6.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![Commandes de la mission 04](../captures/m04-preuve.png)
 
 ## ✅ Critère de réussite
-`rapport.txt` contient 3 lignes ; port de SSH et nombre de lignes de /etc/passwd donnés.
+`rapport.txt` contient 3 lignes ; port SSH : 22 ; `/etc/passwd` : 24 lignes.
 
-**Preuve(s) :** capture(s) `captures/m04-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- Dans `less`, `/mot` lance la recherche, `n` passe au résultat suivant et `q` quitte.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- `>` écrase un fichier, `cat` affiche tout, `head`/`tail` montrent le début/la fin, `wc -l` compte les lignes.
