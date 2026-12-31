@@ -2,115 +2,55 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Gardien | ★★ | 30 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Gardien | ★★ | 30 min | 31/12/2026 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Lire et modifier les permissions d'un fichier (notation symbolique et octale).
 
-## 📋 Consignes
-- [ ] Afficher les droits des fichiers de `labo/docs` et expliquer chaque partie de la première ligne.
-- [ ] Créer `docs/secret.txt` lisible/modifiable par toi seul.
-- [ ] Créer `scripts/bonjour.sh` (`echo "Bonjour $USER"`), tenter `./bonjour.sh`, le rendre exécutable pour toi seul, relancer.
-- [ ] Donner à `rapport.txt` les droits `rw-r-----` en notation octale.
-- [ ] Afficher l'`umask` et expliquer pourquoi un nouveau fichier est créé en `rw-r--r--`.
-
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Afficher les droits des fichiers de `labo/docs` et expliquer chaque partie de la première ligne.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+ls -l ~/labo/docs/                                          # 1. droits des fichiers
+touch ~/labo/docs/secret.txt                                # 2. créer le fichier
+chmod 600 ~/labo/docs/secret.txt                            #    lecture/écriture pour moi seul
+echo 'echo "Bonjour $USER" ' > ~/labo/scripts/bonjour.sh    # 3. créer le script
+cd ~/labo/scripts
+./bonjour.sh                                                #    refusé : Permission non accordée
+chmod u+x bonjour.sh                                        #    exécutable pour le propriétaire
+./bonjour.sh                                                #    affiche : Bonjour mj_etudiante
+chmod 640 ~/labo/docs/rapport.txt                           # 4. rw-r----- en notation octale
+umask                                                       # 5. affiche 0002
+chmod 744 ~/labo/scripts/bonjour.sh                         #    rwx pour moi, lecture seule pour les autres
 ```
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
+### Lire une ligne de `ls -l`
+`-rw-rw-r-- 1 mj_etudiante mj_etudiante 0 29 déc. 19:40 a-faire.txt`
+- `-` : type (fichier ; `d` pour un dossier)
+- `rw-` : droits du **propriétaire** · `rw-` : droits du **groupe** · `r--` : droits des **autres**
+- `1` : nombre de liens · `mj_etudiante` (propriétaire) · `mj_etudiante` (groupe) · `0` : taille · date · nom
 
-**Capture d'écran :** `![étape 1](../captures/m07-e1.png)`
+### Calcul octal
+r = 4, w = 2, x = 1, par catégorie. `600` = `rw-------` ; `640` = `rw-r-----` ; `744` = `rwxr--r--`.
 
-**Explication (avec mes mots) :** …
+## 📊 Résultats
+- `secret.txt` : `-rw-------`
+- `bonjour.sh` : `-rwxr--r--` (affiche « Bonjour mj_etudiante »)
+- `rapport.txt` : `-rw-r-----`
+- `umask` : **0002**
 
-### Étape 2
-> Créer `docs/secret.txt` lisible/modifiable par toi seul.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m07-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Créer `scripts/bonjour.sh` (`echo "Bonjour $USER"`), tenter `./bonjour.sh`, le rendre exécutable pour toi seul, relancer.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m07-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Donner à `rapport.txt` les droits `rw-r-----` en notation octale.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m07-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Afficher l'`umask` et expliquer pourquoi un nouveau fichier est créé en `rw-r--r--`.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m07-e5.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![Droits, script et umask](../captures/m07-preuve1.png)
+![Résultats de ls -l](../captures/m07-preuve2.png)
+![bonjour.sh en 744 (rwxr--r--)](../captures/m07-preuve3.png)
 
 ## ✅ Critère de réussite
-`ls -l` : `-rw-------` (secret.txt), `-rwxr--r--` (bonjour.sh), `-rw-r-----` (rapport.txt).
+`secret.txt` en `-rw-------` ✔ · `bonjour.sh` en `-rwxr--r--` et il affiche « Bonjour » suivi de mon nom ✔ · `rapport.txt` en `-rw-r-----` ✔.
 
-**Preuve(s) :** capture(s) `captures/m07-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- Faute de frappe (`.:`) avant d'exécuter le script : `commande introuvable`.
+- `./bonjour.sh` a d'abord été refusé (« Permission non accordée ») : le fichier n'avait pas le droit `x`. `chmod u+x` règle le problème, pour le propriétaire seulement.
+- Après `chmod u+x`, le script était en `-rwxrw-r--` et non `-rwxr--r--` : mon `umask` vaut **0002**, donc mes fichiers neufs sont créés en `rw-rw-r--` (le groupe peut écrire). J'ai corrigé avec `chmod 744`.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- L'`umask` **retire** des droits aux fichiers créés : base 666 − umask. Avec 022 : 666 − 022 = 644 (`rw-r--r--`). Avec 002 : 664 (`rw-rw-r--`).
+- Sur Debian, chaque utilisateur a un groupe à son nom, ce qui explique l'umask 002.
+- `chmod u+x` agit en notation symbolique, `chmod 640` ou `744` en notation octale.
