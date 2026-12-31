@@ -16,7 +16,7 @@ BTS SIO 1re année – option SISR · Debian 12 / Ubuntu
 | 03 | [Copier, déplacer, supprimer](missions/03-copier-deplacer-supprimer.md) | ★ | ✅ | ⬜ |
 | 04 | [Lire et écrire dans des fichiers](missions/04-lire-et-ecrire-dans-des-fichiers.md) | ★ | ✅ | ⬜ |
 | 05 | [Chercher comme un pro](missions/05-chercher-comme-un-pro.md) | ★★ | ✅ | ⬜ |
-| 06 | [Redirections et tubes](missions/06-redirections-et-tubes.md) | ★★ | ⬜ | ⬜ |
+| 06 | [Redirections et tubes](missions/06-redirections-et-tubes.md) | ★★ | ✅ | ⬜ |
 | 07 | [Les droits rwx](missions/07-les-droits-rwx.md) | ★★ | ⬜ | ⬜ |
 | 08 | [Devenir administrateur](missions/08-devenir-administrateur.md) | ★★ | ⬜ | ⬜ |
 | 09 | [Gérer les utilisateurs](missions/09-gerer-les-utilisateurs.md) | ★★ | ⬜ | ⬜ |

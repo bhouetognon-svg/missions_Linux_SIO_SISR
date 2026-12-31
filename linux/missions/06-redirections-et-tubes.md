@@ -2,133 +2,41 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Explorateur | ★★ | 30 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Explorateur | ★★ | 30 min | 31/12/2026 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Enchaîner des commandes et envoyer leurs résultats dans des fichiers.
 
-## 📋 Consignes
-- [ ] Enregistrer la liste du contenu de `/etc` dans `docs/liste-etc.txt`.
-- [ ] Ajouter la date du jour à la fin du fichier sans effacer la liste.
-- [ ] Lancer `ls /dossier-imaginaire` en envoyant uniquement l'erreur dans `docs/erreurs.txt`.
-- [ ] Afficher uniquement le nom des utilisateurs et leur shell (1er et 7e champs de `/etc/passwd`).
-- [ ] Construire une chaîne de commandes affichant chaque shell et le nombre de comptes, du plus au moins utilisé.
-- [ ] Afficher les 10 dernières commandes de l'historique.
-
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Enregistrer la liste du contenu de `/etc` dans `docs/liste-etc.txt`.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+ls /etc > ~/labo/docs/liste-etc.txt                       # 1. sortie dans un fichier (écrase)
+date >> ~/labo/docs/liste-etc.txt                         # 2. ajout à la fin (sans effacer)
+ls /dossier-imaginaire 2> ~/labo/docs/erreurs.txt         # 3. seulement les erreurs (flux 2)
+cut -d: -f1,7 /etc/passwd                                 # 4. 1er et 7e champs : utilisateur et shell
+cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn       # 5. classement des shells
+history | tail -n 10                                      # 6. 10 dernières commandes
 ```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 1](../captures/m06-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Ajouter la date du jour à la fin du fichier sans effacer la liste.
-
-**Commande(s) utilisée(s) :**
+Vérifications :
 ```bash
-# à compléter
+tail -n 3 ~/labo/docs/liste-etc.txt     # se termine par la date
+cat ~/labo/docs/erreurs.txt             # contient le message d'erreur
 ```
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
+## 📊 Résultats
+- Fin de `liste-etc.txt` : la date `jeu. 31 déc. 2026 10:20:24 CET`.
+- `erreurs.txt` : `ls: impossible d'accéder à '/dossier-imaginaire': Aucun fichier ou dossier de ce nom`.
+- Classement des shells : `/usr/sbin/nologin` (20 comptes), `/bin/bash` (2), `/bin/sync` (1), `/bin/false` (1).
 
-**Capture d'écran :** `![étape 2](../captures/m06-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Lancer `ls /dossier-imaginaire` en envoyant uniquement l'erreur dans `docs/erreurs.txt`.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m06-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Afficher uniquement le nom des utilisateurs et leur shell (1er et 7e champs de `/etc/passwd`).
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m06-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Construire une chaîne de commandes affichant chaque shell et le nombre de comptes, du plus au moins utilisé.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m06-e5.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 6
-> Afficher les 10 dernières commandes de l'historique.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 6](../captures/m06-e6.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![Redirections et cut](../captures/m06-preuve1.png)
+![Chaîne de commandes, historique et vérifications](../captures/m06-preuve2.png)
 
 ## ✅ Critère de réussite
-`liste-etc.txt` se termine par la date ; `erreurs.txt` contient l'erreur ; la chaîne produit un classement des shells.
+`liste-etc.txt` se termine par la date ; `erreurs.txt` contient le message d'erreur ; la chaîne de commandes produit un classement des shells.
 
-**Preuve(s) :** capture(s) `captures/m06-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- Après `ls /etc > fichier`, rien ne s'affiche à l'écran : tout part dans le fichier, il faut le relire avec `cat` ou `tail` pour vérifier.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- `>` écrase, `>>` ajoute, `2>` ne capture que les erreurs, `|` branche la sortie d'une commande sur l'entrée de la suivante.
+- Dans la chaîne, `sort` vient **avant** `uniq -c`, car `uniq` ne regroupe que les lignes consécutives ; le dernier `sort -rn` classe du plus grand nombre au plus petit.
