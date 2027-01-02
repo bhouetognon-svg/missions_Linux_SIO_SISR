@@ -2,133 +2,52 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Mécanicien | ★★ | 35 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Mécanicien | ★★ | 35 min | 01/01/2027 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Installer un service et le contrôler avec systemd.
 
-## 📋 Consignes
-- [ ] Installer `nginx` et afficher l'état du service.
-- [ ] Vérifier avec `curl` que la page d'accueil répond.
-- [ ] Remplacer la page d'accueil par un `index.html` personnel (prénom et classe).
-- [ ] Arrêter le service, vérifier que la page ne répond plus, le redémarrer.
-- [ ] Désactiver le démarrage automatique, vérifier l'état, le réactiver.
-- [ ] Lister tous les services en cours d'exécution.
-
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Installer `nginx` et afficher l'état du service.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+sudo apt install -y nginx                # 1. installer et afficher l'état
+systemctl status nginx
+curl http://localhost                    # 2. la page répond
+echo "<h1>Bénédith BTS SIO SISR </h1>" | sudo tee /var/www/html/index.html   # 3. page personnelle
+curl http://localhost
+sudo systemctl stop nginx                # 4. arrêter, vérifier, redémarrer
+curl http://localhost
+sudo systemctl start nginx
+sudo systemctl disable nginx             # 5. désactiver puis réactiver le démarrage automatique
+systemctl is-enabled nginx
+sudo systemctl enable nginx
+systemctl is-enabled nginx
+systemctl list-units --type=service --state=running   # 6. services en cours
+sudo reboot                              #    vérification après redémarrage
+curl http://localhost
+systemctl is-enabled nginx
 ```
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
+## 📊 Résultats
+- nginx est `active (running)` et `enabled`.
+- Service arrêté : `curl` ne peut plus se connecter au port 80.
+- 13 services en cours d'exécution au moment du relevé.
+- Après redémarrage : la page personnelle répond et nginx est `enabled`.
 
-**Capture d'écran :** `![étape 1](../captures/m13-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Vérifier avec `curl` que la page d'accueil répond.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m13-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Remplacer la page d'accueil par un `index.html` personnel (prénom et classe).
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m13-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Arrêter le service, vérifier que la page ne répond plus, le redémarrer.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m13-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Désactiver le démarrage automatique, vérifier l'état, le réactiver.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m13-e5.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 6
-> Lister tous les services en cours d'exécution.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 6](../captures/m13-e6.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![État du service nginx](../captures/m13-preuve1.png)
+![Page personnelle](../captures/m13-preuve2.png)
+![Arrêt et redémarrage](../captures/m13-preuve3.png)
+![Désactivation et réactivation](../captures/m13-preuve4.png)
+![Services en cours d'exécution](../captures/m13-preuve5.png)
+![Après le redémarrage de la VM](../captures/m13-preuve6.png)
 
 ## ✅ Critère de réussite
-Après redémarrage de la VM, `curl http://localhost` affiche ta page et `systemctl is-enabled nginx` répond `enabled`.
+Après redémarrage, `curl http://localhost` affiche ma page ✔ · `systemctl is-enabled nginx` répond `enabled` ✔
 
-**Preuve(s) :** capture(s) `captures/m13-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- J'avais oublié `echo` après `sudo` : « commande introuvable ».
+- Un guillemet manquant laissait le shell en attente (`>`) : `Ctrl+C` puis correction.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- `start` et `stop` agissent tout de suite ; `enable` et `disable` agissent au prochain démarrage.
+- `sudo tee` permet d'écrire dans un fichier protégé, ce qu'une redirection `>` après `sudo` ne fait pas.
