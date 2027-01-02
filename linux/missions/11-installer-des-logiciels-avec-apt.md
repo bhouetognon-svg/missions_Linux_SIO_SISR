@@ -2,133 +2,46 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Mécanicien | ★ | 20 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Mécanicien | ★ | 20 min | 01/01/2027 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Gérer les paquets : mettre à jour, chercher, installer, supprimer.
 
-## 📋 Consignes
-- [ ] Mettre à jour la liste des paquets.
-- [ ] Chercher un paquet affichant une arborescence, afficher sa description.
-- [ ] Installer `tree`, `htop` et `curl` en une seule commande.
-- [ ] Vérifier que `tree` est installé (2 méthodes), l'utiliser sur `labo`.
-- [ ] Afficher la liste des paquets pouvant être mis à jour.
-- [ ] Désinstaller `htop`, puis le réinstaller.
-
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Mettre à jour la liste des paquets.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+sudo apt update                          # 1. mettre à jour la liste des paquets
+sudo apt upgrade                         #    installer les nouvelles versions
+apt search tree                          # 2. chercher un paquet et lire sa description
+apt show tree
+sudo apt install -y tree htop curl       # 3. installer en une seule commande
+which tree                               # 4. première vérification
+dpkg -l tree                             #    seconde vérification : « ii »
+tree ~/labo
+apt list --upgradable                    # 5. paquets pouvant être mis à jour
+sudo apt remove -y htop                  # 6. désinstaller puis réinstaller
+sudo apt install -y htop
 ```
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
+## 📊 Résultats
+- `dpkg -l tree` indique `ii`, version 2.2.1-1.
+- `tree ~/labo` : 4 répertoires et 8 fichiers.
+- `apt list --upgradable` n'affiche aucun paquet après la mise à jour.
+- `htop` a été supprimé puis réinstallé.
 
-**Capture d'écran :** `![étape 1](../captures/m11-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Chercher un paquet affichant une arborescence, afficher sa description.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m11-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Installer `tree`, `htop` et `curl` en une seule commande.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m11-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Vérifier que `tree` est installé (2 méthodes), l'utiliser sur `labo`.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m11-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Afficher la liste des paquets pouvant être mis à jour.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m11-e5.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 6
-> Désinstaller `htop`, puis le réinstaller.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 6](../captures/m11-e6.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![apt update et apt upgrade](../captures/m11-preuve1.png)
+![Description du paquet tree](../captures/m11-preuve2.png)
+![Historique avec l'installation](../captures/m11-preuve3.png)
+![Vérification et utilisation de tree](../captures/m11-preuve4.png)
+![Suppression de htop](../captures/m11-preuve5.png)
+![Réinstallation de htop](../captures/m11-preuve6.png)
 
 ## ✅ Critère de réussite
-`tree ~/labo` fonctionne, `dpkg -l tree` indique « ii » ; différence `apt update` / `apt upgrade` expliquée.
+`tree ~/labo` fonctionne ✔ · `dpkg -l tree` indique `ii` ✔ · explication : `apt update` rafraîchit le catalogue des paquets, `apt upgrade` installe les nouvelles versions. Le premier se lance avant le second.
 
-**Preuve(s) :** capture(s) `captures/m11-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- `apt search tree` renvoie une très longue liste : il faut la parcourir page par page.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- `apt show` permet de lire la description d'un paquet avant de l'installer.
+- `apt remove` désinstalle un paquet ; `dpkg -l` permet de vérifier son état.
