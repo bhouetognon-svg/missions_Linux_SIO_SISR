@@ -19,7 +19,7 @@ BTS SIO 1re année – option SISR · Debian 12 / Ubuntu
 | 06 | [Redirections et tubes](missions/06-redirections-et-tubes.md) | ★★ | ✅ | ⬜ |
 | 07 | [Les droits rwx](missions/07-les-droits-rwx.md) | ★★ | ✅ | ⬜ |
 | 08 | [Devenir administrateur](missions/08-devenir-administrateur.md) | ★★ | ✅ | ⬜ |
-| 09 | [Gérer les utilisateurs](missions/09-gerer-les-utilisateurs.md) | ★★ | ⬜ | ⬜ |
+| 09 | [Gérer les utilisateurs](missions/09-gerer-les-utilisateurs.md) | ★★ | ✅ | ⬜ |
 | 10 | [Groupes et dossier partagé](missions/10-groupes-et-dossier-partage.md) | ★★★ | ⬜ | ⬜ |
 | 11 | [Installer des logiciels avec apt](missions/11-installer-des-logiciels-avec-apt.md) | ★ | ⬜ | ⬜ |
 | 12 | [Surveiller les processus](missions/12-surveiller-les-processus.md) | ★★ | ⬜ | ⬜ |

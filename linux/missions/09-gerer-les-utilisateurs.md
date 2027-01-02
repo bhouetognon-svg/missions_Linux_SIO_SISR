@@ -2,115 +2,52 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Gardien | ★★ | 25 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Gardien | ★★ | 25 min | 31/12/2026 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
 Créer, inspecter, modifier et supprimer des comptes utilisateurs.
 
-## 📋 Consignes
-- [ ] Créer `alice` et `bob` avec dossier personnel et mot de passe.
-- [ ] Afficher leur UID, GID principal et groupes.
-- [ ] Retrouver la ligne d'alice dans `/etc/passwd` et nommer les 7 champs.
-- [ ] Se connecter en alice dans le terminal, vérifier qui tu es et où tu te trouves, revenir à ton compte.
-- [ ] Créer `stagiaire`, puis le supprimer avec son dossier personnel.
-
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Créer `alice` et `bob` avec dossier personnel et mot de passe.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+sudo adduser alice                       # 1. créer les comptes, avec dossier et mot de passe
+sudo adduser bob
+id alice                                 # 2. UID, GID et groupes
+id bob
+grep "^alice:" /etc/passwd               # 3. la ligne d'alice
+su - alice                               # 4. devenir alice
+whoami
+pwd
+exit
+sudo adduser stagiaire                   # 5. créer puis supprimer, dossier compris
+sudo deluser --remove-home stagiaire
+ls -ld /home/*                           #    vérifications
+id stagiaire
 ```
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
+### Les 7 champs de /etc/passwd
+`alice:x:1001:1001:,,,:/home/alice:/bin/bash` : nom, mot de passe (`x` = stocké dans `/etc/shadow`), UID, GID, informations (GECOS), dossier personnel, shell.
 
-**Capture d'écran :** `![étape 1](../captures/m09-e1.png)`
+## 📊 Résultats
+- alice : UID 1001, GID 1001, groupes `alice` et `users`.
+- bob : UID 1002, GID 1002, groupes `bob` et `users`.
+- `su - alice` : `whoami` répond `alice`, `pwd` répond `/home/alice`.
+- `stagiaire` : utilisateur inexistant, plus de dossier.
 
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Afficher leur UID, GID principal et groupes.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m09-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Retrouver la ligne d'alice dans `/etc/passwd` et nommer les 7 champs.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m09-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Se connecter en alice dans le terminal, vérifier qui tu es et où tu te trouves, revenir à ton compte.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m09-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Créer `stagiaire`, puis le supprimer avec son dossier personnel.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m09-e5.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![Création d'alice et bob](../captures/m09-preuve1.png)
+![id et ligne d'alice](../captures/m09-preuve2.png)
+![Connexion en alice](../captures/m09-preuve3.png)
+![Création et suppression de stagiaire](../captures/m09-preuve4.png)
+![Dossiers de /home et vérification](../captures/m09-preuve5.png)
 
 ## ✅ Critère de réussite
-`id alice` et `id bob` fonctionnent, /home/alice et /home/bob existent, stagiaire n'existe plus (compte et dossier).
+`id alice` et `id bob` fonctionnent ✔ · `/home/alice` et `/home/bob` existent ✔ · `stagiaire` n'existe plus ✔
 
-**Preuve(s) :** capture(s) `captures/m09-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- Mot de passe de bob interrompu (`Ctrl+C`) : j'ai répondu `y` à « Try again? » pour recommencer.
+- Fautes de frappe (`d alice`, `udo`) : « commande introuvable ».
+- `su alice` sans tiret me laissait dans `/home/mj_etudiante`.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- `su - alice` charge l'environnement d'alice et va dans son dossier, contrairement à `su alice`.
+- `deluser --remove-home` supprime le compte et son dossier.
