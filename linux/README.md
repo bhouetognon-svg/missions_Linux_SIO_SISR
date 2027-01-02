@@ -22,7 +22,7 @@ BTS SIO 1re année – option SISR · Debian 12 / Ubuntu
 | 09 | [Gérer les utilisateurs](missions/09-gerer-les-utilisateurs.md) | ★★ | ✅ | ⬜ |
 | 10 | [Groupes et dossier partagé](missions/10-groupes-et-dossier-partage.md) | ★★★ | ✅ | ⬜ |
 | 11 | [Installer des logiciels avec apt](missions/11-installer-des-logiciels-avec-apt.md) | ★ | ✅ | ⬜ |
-| 12 | [Surveiller les processus](missions/12-surveiller-les-processus.md) | ★★ | ⬜ | ⬜ |
+| 12 | [Surveiller les processus](missions/12-surveiller-les-processus.md) | ★★ | ✅ | ⬜ |
 | 13 | [Piloter un service web](missions/13-piloter-un-service-web.md) | ★★ | ⬜ | ⬜ |
 | 14 | [Ma carte réseau](missions/14-ma-carte-reseau.md) | ★★ | ⬜ | ⬜ |
 | 15 | [Qui écoute sur mes ports ?](missions/15-qui-ecoute-sur-mes-ports-.md) | ★★ | ⬜ | ⬜ |

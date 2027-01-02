@@ -2,115 +2,44 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Mécanicien | ★★ | 25 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Mécanicien | ★★ | 25 min | 02/01/2027 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
-Observer ce qui tourne et arrêter un processus.
-
-## 📋 Consignes
-- [ ] Afficher tous les processus et repérer la colonne PID.
-- [ ] Lancer `sleep 900` en arrière-plan, afficher les tâches en cours.
-- [ ] Retrouver le PID du sleep de deux façons, puis l'arrêter proprement.
-- [ ] Ouvrir `htop`, trier par mémoire, repérer le processus le plus gourmand, quitter.
-- [ ] Relever : RAM totale et libre, espace disque utilisé sur `/`, durée depuis l'allumage.
+Observer ce qui tourne sur la machine et arrêter un processus.
 
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Afficher tous les processus et repérer la colonne PID.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+ps aux | head -n 5                       # 1. processus et colonne PID
+sleep 900 &                              # 2. lancer en arrière-plan
+jobs
+pgrep -a sleep                           # 3. retrouver le PID : première façon
+ps aux | grep "[s]leep"                  #    seconde façon
+kill %1                                  #    arrêt propre (SIGTERM)
+ps aux | grep "[s]leep"                  #    plus rien
+htop                                     # 4. Shift+M pour trier par mémoire, q pour quitter
+free -h                                  # 5. mémoire
+df -h /                                  #    disque
+uptime                                   #    durée de fonctionnement
 ```
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
+## 📊 Résultats
+- `sleep 900` : PID 2800, puis arrêté.
+- Processus le plus gourmand en mémoire : `systemd-journald` (PID 431, 1,6 %).
+- Relevés du 01/01/2027 : mémoire totale 1,9 Gio, libre 940 Mio (disponible 1,6 Gio).
+- Disque `/` : 1,6 Go utilisés sur 19 Go (10 %).
+- Machine allumée depuis 8 h 11.
 
-**Capture d'écran :** `![étape 1](../captures/m12-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Lancer `sleep 900` en arrière-plan, afficher les tâches en cours.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m12-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Retrouver le PID du sleep de deux façons, puis l'arrêter proprement.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m12-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Ouvrir `htop`, trier par mémoire, repérer le processus le plus gourmand, quitter.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m12-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Relever : RAM totale et libre, espace disque utilisé sur `/`, durée depuis l'allumage.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m12-e5.png)`
-
-**Explication (avec mes mots) :** …
+## 📸 Preuves
+![Lancement et arrêt du sleep](../captures/m12-preuve1.png)
+![htop trié par mémoire](../captures/m12-preuve2.png)
+![Mémoire, disque et durée](../captures/m12-preuve3.png)
 
 ## ✅ Critère de réussite
-Le sleep n'apparaît plus dans `ps` ; les 3 informations système relevées.
+Le `sleep` n'apparaît plus dans `ps` ✔ · mémoire, disque et durée relevés ✔
 
-**Preuve(s) :** capture(s) `captures/m12-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- Le tri par défaut de `htop` est sur le CPU : il faut appuyer sur Shift+M pour trier par mémoire.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- `&` lance une commande en arrière-plan ; `%1` désigne la tâche n° 1.
+- `kill` demande un arrêt propre ; `kill -9` force l'arrêt et se garde pour les processus bloqués.
