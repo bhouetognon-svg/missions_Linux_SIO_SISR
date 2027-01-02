@@ -2,127 +2,45 @@
 
 | Zone | Niveau | Durée prévue | Date de réalisation | Statut |
 |---|---|---|---|---|
-| Réseau | ★★ | 30 min | ../../.... | ⬜ Fait · ⬜ Validé |
+| Réseau | ★★ | 30 min | 02/01/2027 | ✅ Fait · ⬜ Validé |
 
 ## 🎯 Objectif
-Relever la configuration réseau et tester la connectivité couche par couche.
-
-## 📋 Consignes
-- [ ] Afficher les interfaces : nom, IPv4, masque (CIDR), MAC de l'interface principale.
-- [ ] Afficher la table de routage, noter la passerelle par défaut.
-- [ ] Trouver l'adresse du serveur DNS utilisé.
-- [ ] Tester (4 paquets) : ta propre interface, la passerelle, `8.8.8.8`, puis `debian.org`.
-- [ ] Remplir le tableau de diagnostic (voir ci-dessous) ; si un test échoue, indiquer à quelle étape.
+Relever la configuration réseau de la machine et tester la connectivité, couche par couche.
 
 ## 🛠️ Réalisation pas à pas
-
-### Étape 1
-> Afficher les interfaces : nom, IPv4, masque (CIDR), MAC de l'interface principale.
-
-**Commande(s) utilisée(s) :**
 ```bash
-# à compléter
+ip a                                     # 1. interfaces, adresse IPv4, masque, MAC
+ip route                                 # 2. passerelle par défaut
+cat /etc/resolv.conf                     # 3. serveur DNS
+ping -c 4 172.16.218.133                 # 4. ma propre interface
+ping -c 4 172.16.218.2                   #    la passerelle
+ping -c 4 8.8.8.8                        #    une adresse sur Internet
+ping -c 4 debian.org                     #    un nom (teste aussi le DNS)
 ```
 
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 1](../captures/m14-e1.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 2
-> Afficher la table de routage, noter la passerelle par défaut.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 2](../captures/m14-e2.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 3
-> Trouver l'adresse du serveur DNS utilisé.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 3](../captures/m14-e3.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 4
-> Tester (4 paquets) : ta propre interface, la passerelle, `8.8.8.8`, puis `debian.org`.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 4](../captures/m14-e4.png)`
-
-**Explication (avec mes mots) :** …
-
-### Étape 5
-> Remplir le tableau de diagnostic (voir ci-dessous) ; si un test échoue, indiquer à quelle étape.
-
-**Commande(s) utilisée(s) :**
-```bash
-# à compléter
-```
-
-**Résultat obtenu :**
-```text
-# copier la sortie du terminal
-```
-
-**Capture d'écran :** `![étape 5](../captures/m14-e5.png)`
-
-**Explication (avec mes mots) :** …
-
-### Tableau de diagnostic
+## 📊 Résultats
 | Élément | Valeur |
 |---|---|
-| Interface | |
-| IPv4 / masque | |
-| MAC | |
-| Passerelle | |
-| DNS | |
-| Ping passerelle | |
-| Ping 8.8.8.8 | |
-| Ping debian.org | |
+| Interface | `ens33` |
+| IPv4 / masque | `172.16.218.133/24` |
+| MAC | `00:0c:29:8d:c8:0a` |
+| Passerelle | `172.16.218.2` |
+| DNS | `172.16.218.2` |
+| Ping interface | OK (0 % de perte) |
+| Ping passerelle | OK (0 % de perte) |
+| Ping 8.8.8.8 | OK (0 % de perte) |
+| Ping debian.org | OK (0 % de perte) |
+
+## 📸 Preuves
+![Configuration réseau](../captures/m14-preuve1.png)
+![Les quatre tests de connectivité](../captures/m14-preuve2.png)
 
 ## ✅ Critère de réussite
-Tableau rempli et cohérent ; explication d'un ping 8.8.8.8 OK alors que debian.org échoue.
+Tableau rempli et cohérent ✔ · explication : si le ping vers `8.8.8.8` marche mais pas celui vers `debian.org`, la connexion à Internet fonctionne et le problème vient très probablement de la résolution des noms (DNS).
 
-**Preuve(s) :** capture(s) `captures/m14-preuve.png` …
-
-## ⚠️ Difficultés rencontrées et solutions
-- …
+## ⚠️ Difficultés rencontrées
+- Mes premiers tests ne couvraient ni ma propre interface ni la passerelle : je les ai refaits dans l'ordre.
 
 ## 💡 Ce que j'ai retenu
-- …
-
-## 🔗 Sources consultées
-- man …, `--help`, site …
+- Tester du plus proche au plus lointain permet de situer la panne.
+- `/24` correspond au masque `255.255.255.0`.
